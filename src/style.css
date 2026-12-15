@@ -3,32 +3,118 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
   body {
-    @apply bg-dark-950 text-dark-100 min-h-screen font-Poppins antialiased overflow-x-hidden;
+    @apply bg-crust text-text font-sans antialiased min-h-screen overflow-x-hidden;
+    /* Subtle grid */
+    background-image:
+      linear-gradient(to right, rgb(205 214 244 / 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(205 214 244 / 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center top;
+  }
+
+  ::selection {
+    background: #cba6f7;
+    color: #11111b;
+  }
+
+  :focus-visible {
+    outline: 2px solid #89b4fa;
+    outline-offset: 2px;
+  }
+
+  input {
+    caret-color: #cba6f7;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #11111b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 999px;
+    border: 2px solid #11111b;
   }
 }
 
-/* Transitions */
-.slide-fade-enter-active {
-  transition: all 0.3s ease-out;
+@layer components {
+  /* Press feedback for anything clickable */
+  .press {
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 }
 
-.slide-fade-leave-active {
-  transition: all 0.8s cubic-bezier(1, 0.5, 0.8, 1);
+/* History rows: short rise + fade in, quick fade out */
+.row-enter-active {
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
-
-.slide-fade-enter-from,
-.slide-fade-leave-to {
-  transform: translateX(20px);
+.row-leave-active {
+  transition: opacity 140ms ease;
+}
+.row-enter-from {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.row-leave-to {
   opacity: 0;
 }
 
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.5s ease;
+/* Icon swap (copy -> check) */
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity 160ms ease,
+    transform 160ms var(--ease-out),
+    filter 160ms ease;
+}
+.swap-leave-active {
+  position: absolute;
+}
+.swap-enter-from,
+.swap-leave-to {
+  opacity: 0;
+  transform: scale(0.75);
+  filter: blur(2px);
 }
 
-.fade-enter-from,
-.fade-leave-to {
+/* Result reveal */
+.reveal-enter-active {
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+.reveal-enter-from {
   opacity: 0;
+  transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
 }

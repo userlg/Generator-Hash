@@ -1,7 +1,16 @@
 {
-  "name": "generator-password",
+  "name": "generator-hash",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.2.0",
+  "description": "Free bcrypt hash generator that runs in your browser: hash, copy, keep a local list and export to PDF.",
+  "keywords": ["bcrypt", "bcrypt-generator", "hash-generator", "password-hash", "vue3", "typescript", "tailwindcss"],
+  "homepage": "https://userlg.github.io/Generator-Hash/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/userlg/Generator-Hash.git"
+  },
+  "author": "Luis Güipe (https://userlg.github.io/)",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,6 +26,7 @@
     "bcrypt-ts": "^4.0.0",
     "downloadjs": "^1.4.7",
     "fs": "^0.0.1-security",
+    "lucide-vue-next": "^1.0.0",
     "pdf-lib": "^1.17.1",
     "pdfmake-unicode": "^0.0.1",
     "pinia": "^2.1.6",

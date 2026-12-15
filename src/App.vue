@@ -5,18 +5,9 @@ import UserDashboard from "@/components/UserDashboard.vue";
 </script>
 
 <template>
-  <div
-    class="min-h-screen flex flex-col relative bg-dark-950 text-dark-100 font-Poppins selection:bg-primary-500 selection:text-white"
-  >
-    <!-- Header -->
+  <div class="relative flex min-h-screen flex-col">
     <TheHeader />
-
-    <!-- Main Content -->
-    <div class="flex-grow w-full">
-      <UserDashboard />
-    </div>
-
-    <!-- Footer -->
+    <UserDashboard />
     <TheFooter />
   </div>
 </template>

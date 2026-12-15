@@ -1,14 +1,18 @@
 <template>
-  <footer class="w-full bg-dark-900 border-t border-dark-800 py-2 mt-auto">
-    <div class="flex flex-col justify-center items-center">
-      <a
-        href="https://github.com/userlg"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm text-dark-400 hover:text-primary-400 transition-colors duration-300 font-Lobster tracking-wide"
-      >
-        Created by Userlg - {{ new Date().getFullYear() }}
-      </a>
+  <footer class="mt-auto border-t border-surface-0/70">
+    <div
+      class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-overlay-2 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+    >
+      <p>
+        Built by
+        <a
+          href="https://userlg.github.io/"
+          class="text-subtext-1 underline decoration-surface-2 underline-offset-4 transition-colors hover:text-mauve hover:decoration-mauve"
+          >Luis Güipe</a
+        >
+        · MIT License
+      </p>
+      <p>Vue 3 · TypeScript · bcrypt-ts</p>
     </div>
   </footer>
 </template>

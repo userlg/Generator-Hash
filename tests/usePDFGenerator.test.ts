@@ -95,4 +95,25 @@ describe('usePDFGenerator', () => {
         expect(mockAddPage).toHaveBeenCalled();
         expect(mockSave).toHaveBeenCalled();
     });
+
+    it('draws each hash once and the name only when given', async () => {
+        const { generatePDF } = usePDFGenerator();
+        await generatePDF('', [{ context: 'Google', hash: '123456', date: 'd' }]);
+
+        const lines = mockDrawText.mock.calls.map(([text]) => text as string);
+        expect(lines.filter((t) => t.includes('Google || 123456'))).toHaveLength(1);
+        expect(lines.some((t) => t.startsWith('Name:'))).toBe(false);
+    });
+
+    it('adds pages when the list does not fit', async () => {
+        const { generatePDF } = usePDFGenerator();
+        const many: Password[] = Array.from({ length: 60 }, (_, i) => ({
+            context: `Site ${i}`, hash: `h${i}`, date: 'd',
+        }));
+
+        await generatePDF('TestUser', many);
+
+        expect(mockAddPage.mock.calls.length).toBeGreaterThan(1);
+        expect(mockDrawText).toHaveBeenCalledWith(expect.stringContaining('Site 59 || h59'), expect.any(Object));
+    });
 });
